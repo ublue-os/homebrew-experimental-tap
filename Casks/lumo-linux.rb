@@ -26,8 +26,10 @@ cask "lumo-linux" do
   depends_on linux: :any
 
   binary "usr/bin/lumo-desktop"
+  # Wayland compositors map windows to launchers by app_id (`lumo-desktop`),
+  # so the desktop file must be named after it, or KDE shows a fallback icon
   artifact "usr/share/applications/lumo.desktop",
-           target: "#{Dir.home}/.local/share/applications/lumo.desktop"
+           target: "#{Dir.home}/.local/share/applications/lumo-desktop.desktop"
   artifact "usr/share/icons/hicolor/32x32/apps/lumo-desktop.png",
            target: "#{Dir.home}/.local/share/icons/hicolor/32x32/apps/lumo-desktop.png"
   artifact "usr/share/icons/hicolor/128x128/apps/lumo-desktop.png",
