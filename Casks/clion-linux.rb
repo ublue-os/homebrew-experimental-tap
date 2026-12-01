@@ -2,9 +2,9 @@ cask "clion-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.0.2,263.7307.347"
-  sha256 arm64_linux:  "6249e7f24275df95ec010916411e8845755223d1700cf41f81d80affd99730ab",
-         x86_64_linux: "a2e9a7de5c851c44df7fdfb073ae709d6c24b8e2d3769bc693381c9292adfef9"
+  version "2026.3.0.3,263.7307.368"
+  sha256 arm64_linux:  "7eed7c5055125d52280550fca782781c3e926f17a73a9e538d7646c8115633c2",
+         x86_64_linux: "4696ca07cc0a833f26d4ddbce7ac8cfff023b744da7ba26b761449b85f7ff8cb"
 
   url "https://download.jetbrains.com/cpp/CLion-#{version.csv.first}#{arch}.tar.gz"
   name "CLion"
