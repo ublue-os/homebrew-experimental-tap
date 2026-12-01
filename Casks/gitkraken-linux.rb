@@ -1,6 +1,6 @@
 cask "gitkraken-linux" do
-  version "12.7.0"
-  sha256 "40e78b4dc3916818b9a8d60d3b71d00900ad9288c95d14c17e644db53cbf5efa"
+  version "12.7.1"
+  sha256 "a992f6dfd4f3ff9cf8c76b61edd082d9cb9b5486b70753001dc9c7ad18d62d05"
 
   url "https://api.gitkraken.dev/releases/production/linux/x64/#{version}/gitkraken-amd64.tar.gz"
   name "GitKraken"
