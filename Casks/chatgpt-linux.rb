@@ -28,13 +28,16 @@ cask "chatgpt-linux" do
            target: "#{Dir.home}/.local/share/icons/chatgpt.png"
 
   preflight_steps do
-    # Normalise the arch- and version-specific RPM filename, then split extraction.
-    move "chatgpt-{{version}}-1.*.rpm", "chatgpt.rpm", source_glob: true
-    run "{{HOMEBREW_PREFIX}}/bin/rpm2cpio", args:        ["{{staged_path}}/chatgpt.rpm"],
-                                            stdout_path: "chatgpt.cpio"
-    run "{{HOMEBREW_PREFIX}}/bin/cpio", args: ["-idmu", "--quiet"], stdin_path: "chatgpt.cpio",
-        chdir: "{{staged_path}}"
-    remove ["chatgpt.rpm", "chatgpt.cpio"]
+    # Rollback reuses the extracted files after the RPM has been removed.
+    if_path_exists "chatgpt-{{version}}-1.{{arch}}.rpm" do
+      run "bash",
+          args:  [
+            "-o", "pipefail", "-c", '"$1/rpm2cpio" "$2" | "$1/cpio" -idmu --quiet',
+            "--", "{{HOMEBREW_PREFIX}}/bin", "chatgpt-{{version}}-1.{{arch}}.rpm"
+          ],
+          chdir: "{{staged_path}}"
+      remove "chatgpt-{{version}}-1.{{arch}}.rpm"
+    end
 
     inreplace "usr/share/applications/chatgpt.desktop", /^Exec=.*/,
               "Exec={{HOMEBREW_PREFIX}}/bin/chatgpt %U", audit_result: false
