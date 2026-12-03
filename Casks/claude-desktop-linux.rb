@@ -1,6 +1,6 @@
 cask "claude-desktop-linux" do
-  version "6.28899.6"
-  sha256 "7e381601d86570149643d52e9b89c26575ab12fa788aa41ffdd4cca5b0638cf8"
+  version "18.19841.1"
+  sha256 "e286a4897154b8703ff3ff82cba09a40cf9ec8a8097064b06a15cea9f4e24959"
 
   url "https://downloads.claude.ai/claude-desktop/apt/stable/pool/main/c/claude-desktop/claude-desktop_#{version}_amd64.deb"
   name "Claude"
