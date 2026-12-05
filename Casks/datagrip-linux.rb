@@ -2,9 +2,9 @@ cask "datagrip-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.0.1,263.7307.336"
-  sha256 arm64_linux:  "82b8f067e96e607f90189bc06895901a41956d44fc50dc02d9994c4f284eb4a7",
-         x86_64_linux: "58b6a60b791f4e59bb27ec92ed4b09815a72c54862a456749b9633ae687957b7"
+  version "2026.3.1,263.8311.197"
+  sha256 arm64_linux:  "d1166703a8b0adbf518a4244c1303f13e662e6dcb721b6c4317763d61b49552c",
+         x86_64_linux: "84ec5c6425f6e860294f278c6409b0aad3abb190d1ab563b0c5a83b999983c27"
 
   url "https://download.jetbrains.com/datagrip/datagrip-#{version.csv.first}#{arch}.tar.gz"
   name "DataGrip"
