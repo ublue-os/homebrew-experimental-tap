@@ -2,9 +2,9 @@ cask "phpstorm-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.0.1,263.7307.352"
-  sha256 arm64_linux:  "6ec78ff0af5ee053508e3b2af5473bfb397d09ff01c4a600f614d94225ccb14d",
-         x86_64_linux: "0522ec67587c289142c08c5130af4041ace6524cc3ed81c3133ff84010710547"
+  version "2026.3.1,263.8311.189"
+  sha256 arm64_linux:  "54ccc28d2b4f9e0eac375a9e29ddb009cff117b49132adba8808ba1d3e10dcf0",
+         x86_64_linux: "4529210ca070c3f6c94a58a3a922b5c41aad7f0e85e4a1a5fb9c5bb580a7b570"
 
   url "https://download.jetbrains.com/webide/PhpStorm-#{version.csv.first}#{arch}.tar.gz"
   name "PhpStorm"
