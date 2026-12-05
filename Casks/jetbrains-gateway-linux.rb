@@ -1,9 +1,9 @@
 cask "jetbrains-gateway-linux" do
   arch arm: "-aarch64"
 
-  version "2026.3.0.1"
-  sha256 arm64_linux:  "b192f5b6b10e9c4e5bef78591f751ce5dc1a81da38d72368ce1acc3ac940341b",
-         x86_64_linux: "ce3f4231b2d501b1d32a1a14f3184f4f5a36228e18087bc399594afee8ec50d5"
+  version "2026.3.1"
+  sha256 arm64_linux:  "e2511379df6b8416b579e448b0e9376d006e138119e76c3e19193107c2c485b6",
+         x86_64_linux: "e464a4749bdc81239aa540b69dccc3e058ce022aad5b3981455019c6e96098da"
 
   url "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-#{version}#{arch}.tar.gz"
   name "JetBrains Gateway"
