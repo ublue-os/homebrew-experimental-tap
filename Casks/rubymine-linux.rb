@@ -2,9 +2,9 @@ cask "rubymine-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.0.1,263.7307.350"
-  sha256 arm64_linux:  "0a39122b26c7e44bb3a73a765395223b5ca2ca198d809673b50b55ec82bcd41c",
-         x86_64_linux: "cfdb4fa09c4be6ba64b4acfa6a61a25a0b70ab986dc729dbb89eef8d7a065421"
+  version "2026.3.1,263.8311.191"
+  sha256 arm64_linux:  "7565a17b67f6baa8d009f6a429c40a3087993c6bb0fff75b410d3fc77ba2f9bc",
+         x86_64_linux: "e57a9b824b7876ff80024355ff3165c535440647ca3cc25692515fd8573327a1"
 
   url "https://download.jetbrains.com/ruby/RubyMine-#{version.csv.first}#{arch}.tar.gz"
   name "RubyMine"
