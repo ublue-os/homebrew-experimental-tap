@@ -2,9 +2,9 @@ cask "rider-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.0.2,263.7307.355"
-  sha256 arm64_linux:  "b6a229cddaea292e8214dbfae9a670dd0a7a1693c3eafa6cc05f9dbd48c76685",
-         x86_64_linux: "d3e843135970d48c58033690229bf5965497ab5b1e11bac1b9e70743232203b7"
+  version "2026.3.1,263.8311.205"
+  sha256 arm64_linux:  "f27da3d0e3878b5e22d553f9ed1def674c7b1a8fe3b443331102acefca7497cd",
+         x86_64_linux: "2109cb6526e951fafd581f94ca5a1409f58623d52160fac77b3b86a19d8731f2"
 
   url "https://download.jetbrains.com/rider/JetBrains.Rider-#{version.csv.first}#{arch}.tar.gz"
   name "Rider"
