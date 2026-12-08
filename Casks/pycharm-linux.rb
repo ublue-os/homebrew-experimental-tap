@@ -2,9 +2,9 @@ cask "pycharm-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.0.2,263.7307.351"
-  sha256 arm64_linux:  "31caa6852dd981befe9d44e387150849578e876183d46ac3eb92576d4b5aac98",
-         x86_64_linux: "83f64231ac3032a4526a810aead197e87976e09558471bf9c940a1b8a6bab4bc"
+  version "2026.3.1,263.8311.194"
+  sha256 arm64_linux:  "16ebb055a0d1bb3a93f4af187e16c04bda2d67a12a3ce5942e887b17dd42d58c",
+         x86_64_linux: "7f752e01cb46f2d62849379ba297b59254defd13ed092ba038e30696c10a6fc4"
 
   url "https://download.jetbrains.com/python/pycharm-#{version.csv.first}#{arch}.tar.gz"
   name "PyCharm"
