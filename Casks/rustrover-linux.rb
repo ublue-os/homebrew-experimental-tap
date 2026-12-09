@@ -2,9 +2,9 @@ cask "rustrover-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.1.1,263.7307.349"
-  sha256 arm64_linux:  "7ad87ac25a4ac9f41e6d2ab34e08d4096bd69ad5125d5ecd05e67229060e0fdc",
-         x86_64_linux: "fdc47941292bcda56ff6e1f165ae1f8bab70b3e34803d3a0e9ab144a15216ad6"
+  version "2026.3.2,263.8311.220"
+  sha256 arm64_linux:  "e403338f6d9d0f4408479bd1837af7947b18a8c0e1f6a06d0db45204f6a9f13a",
+         x86_64_linux: "6ad687d620a489a6a7cded70f035811896796028e035a0559c23e730e9e1280c"
 
   url "https://download.jetbrains.com/rustrover/RustRover-#{version.csv.first}#{arch}.tar.gz"
   name "RustRover"
