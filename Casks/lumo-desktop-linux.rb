@@ -1,4 +1,4 @@
-cask "lumo-linux" do
+cask "lumo-desktop-linux" do
   os linux: "linux"
 
   version "0.5.11"
