@@ -32,7 +32,8 @@ cask "chatgpt-linux" do
     if_path_exists "chatgpt-{{version}}-1.{{arch}}.rpm" do
       run "bash",
           args:  [
-            "-o", "pipefail", "-c", '"$1/rpm2cpio" "$2" | "$1/cpio" -idmu --quiet',
+            "-o", "pipefail", "-c",
+            '"$1/rpm2cpio" "$2" | { "$1/cpio" -idmu --quiet; ret=$?; cat >/dev/null; exit "$ret"; }',
             "--", "{{HOMEBREW_PREFIX}}/bin", "chatgpt-{{version}}-1.{{arch}}.rpm"
           ],
           chdir: "{{staged_path}}"
