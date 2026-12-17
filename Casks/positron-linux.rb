@@ -2,9 +2,9 @@ cask "positron-linux" do
   arch arm: "arm64", intel: "x64"
   deb_dir = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "2026.11.1-4"
-  sha256 arm64_linux:  "e6b8e47c5dd438499ecdc44c1aa98f96cb7b44cf8e79a31ace917c8d0a078867",
-         x86_64_linux: "3569815ed54083add81a7856f81b33a2d64b3c8e349e2b0cff8154d8fbf29106"
+  version "2026.12.0-353"
+  sha256 arm64_linux:  "1f34e4de13d1b60658d8b3137d1fbd4414816e36b4a6f4e00cfa04152c1ce972",
+         x86_64_linux: "6a5e8d815d55ef440a5e0e20b972a48d5378fcd22acfeccd724b610b97d6878b"
 
   url "https://cdn.posit.co/positron/releases/deb/#{deb_dir}/Positron-#{version}-#{arch}.deb"
   name "Positron"
