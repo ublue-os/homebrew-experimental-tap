@@ -1,6 +1,6 @@
 cask "craft-agents-linux" do
-  version "0.16.3"
-  sha256 "627e83e96ee30107df5eb14e360fd7b43ac658077fd5ece30550dd4e142e69a2"
+  version "0.16.4"
+  sha256 "f77dcd197d035512ca1639eb68b4f7d5da7867322e682ceceee05be933486361"
 
   url "https://github.com/craft-ai-agents/craft-agents-oss/releases/download/v#{version}/Craft-Agents-#{version}-linux-x64.AppImage"
   name "Craft Agents"

@@ -1,8 +1,8 @@
 cask "lumo-desktop-linux" do
   os linux: "linux"
 
-  version "0.5.11"
-  sha256 "7ac7a2e6558df910a106fa2ef42a9a1009de0e3f70cc3dddb60c6b2aaf598649"
+  version "0.5.12"
+  sha256 "33ed3abab0a1e4a4ae6860b647c3e3b697b4d1daf7dd5fd9207daab335c433ce"
 
   url "https://proton.me/download/lumo/linux/#{version}/Lumo-#{version}-1.x86_64.rpm"
   name "Lumo"
