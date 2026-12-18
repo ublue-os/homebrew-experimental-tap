@@ -2,9 +2,9 @@ cask "kiro-cli-linux" do
   arch arm:   "aarch64",
        intel: "x86_64"
 
-  version "3.11.1"
-  sha256 arm64_linux:  "a0d3dbb52995f6ce9fb472f615b8dddcce68f532acab7e54b9112f06b5b52f2d",
-         x86_64_linux: "9600ed7d296461452a401481e54ad725d76db3286ff8100de61c3f3cf781e3d6"
+  version "3.12.1"
+  sha256 arm64_linux:  "23023d317a3ddbf2a3c0d54488fae80d4814fdf0768a09624e307aca33352251",
+         x86_64_linux: "3a6946a45e448110366c3ef5d9d50eb7db5360814cdda648628a94da1516a936"
 
   url "https://prod.download.cli.kiro.dev/stable/#{version}/kirocli-#{arch}-linux.zip"
   name "Kiro CLI"
