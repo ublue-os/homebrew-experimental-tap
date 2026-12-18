@@ -2,9 +2,9 @@ cask "intellij-idea-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.1,263.8311.190"
-  sha256 arm64_linux:  "bef5dfd232464f0d0a872ce520ec473e8a0b16faa9e6ed231610d73d8f58c538",
-         x86_64_linux: "4c7d26bd9241e188f6a419c22d22ce08510fd0a769489573626987bed15ea4f5"
+  version "2026.3.2,263.9005.84"
+  sha256 arm64_linux:  "4ab466d8a656d77098e6148545f70e03a62794df356512003b03b73d8620d6a4",
+         x86_64_linux: "c19461659dc07ec581cb4e43b8ad1849a4242bd90b574395187748cc1e879070"
 
   url "https://download.jetbrains.com/idea/ideaIU-#{version.csv.first}#{arch}.tar.gz"
   name "IntelliJ IDEA Ultimate"
