@@ -2,9 +2,9 @@ cask "webstorm-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.1,263.8311.213"
-  sha256 arm64_linux:  "3916f4bfc9b5491421f883ec5bf6451b1ca8da7ef563a8b812ffb70a6b667615",
-         x86_64_linux: "5e71f928b8606196569fa94388dccc5e8b8ac0b61b534473b8ce17ef775e5db1"
+  version "2026.3.2,263.9005.87"
+  sha256 arm64_linux:  "87d36b7a1af0eb32f27a2e5145ce22a5c97a9c379cffd1326ed56e55d2a25997",
+         x86_64_linux: "3ae3dd587adba8f1c40f234dec92c6014648ad5b6fda2edbbaf83b653e2c7e99"
 
   url "https://download.jetbrains.com/webstorm/WebStorm-#{version.csv.first}#{arch}.tar.gz"
   name "WebStorm"
