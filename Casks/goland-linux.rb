@@ -2,9 +2,9 @@ cask "goland-linux" do
   arch arm: "-aarch64"
   os linux: "linux"
 
-  version "2026.3.1,263.8311.214"
-  sha256 arm64_linux:  "6dd2f3412de638536397c206257526e9a3b026344d300cce00c75b8a12adb7df",
-         x86_64_linux: "afdb9cbb37e67cf234ff54f202dde6c575590466bc75e9ecdaf16e6d72a460dd"
+  version "2026.3.2,263.9005.82"
+  sha256 arm64_linux:  "7e301211a74f36eef6434c3d6e4a5c1cb8c3ddae3941bffde2a6d7b51a35336a",
+         x86_64_linux: "49be0de619168c00f5530cfa31f99c757e16d4344df9fbfb4c1cdc649901a3d3"
 
   url "https://download.jetbrains.com/go/goland-#{version.csv.first}#{arch}.tar.gz"
   name "GoLand"
