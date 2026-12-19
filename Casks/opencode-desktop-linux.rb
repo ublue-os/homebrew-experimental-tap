@@ -1,9 +1,9 @@
 cask "opencode-desktop-linux" do
   arch arm: "aarch64", intel: "x86_64"
 
-  version "2.5.1"
-  sha256 arm64_linux:  "03fec4ab9ea04ef279d0a1b27cae680754cbb5c342550fabc1d4db67d3f67081",
-         x86_64_linux: "60dd74851a76aedcb323fc4d01524a01b26befcd483d56381422f22525a5b1fc"
+  version "2.6.4"
+  sha256 arm64_linux:  "6e3956503e12ba53be9155326801e434fc946bb4285f36f1adff9ccaff46c557",
+         x86_64_linux: "91eb6e5a0b20c0805d71ef4344a74baeab235dfc39be3c31bf2c7758d7baf158"
 
   # 2.x desktop builds are not on GitHub releases; the anomalyco feed stops at
   # v1.18.32. Filenames are unchanged, so only the host differs.
