@@ -1,10 +1,12 @@
 cask "webex-linux" do
   os linux: "linux"
 
-  version "46.10.0.36183"
-  sha256 :no_check
+  version "46.10.0.36183,20261208223040"
+  sha256 "d96985e9ec3effdbc22dd2eaee1616e399ec9391597c2972682a2f5c39f63eca"
 
-  url "https://binaries.webex.com/WebexDesktop-CentOS-Official-Package/Webex.rpm"
+  # The unversioned WebexDesktop-CentOS-Official-Package/Webex.rpm lags behind the
+  # update channel, so use the dated build folder the update service points to.
+  url "https://binaries.webex.com/WebexDesktop-CentOS-Gold/#{version.csv.second}/Webex.rpm"
   name "Webex"
   desc "Calling, messaging, and meeting app by Cisco"
   homepage "https://help.webex.com/en-us/article/9vstcdb/Webex-App-for-Linux"
@@ -12,11 +14,14 @@ cask "webex-linux" do
   livecheck do
     url "https://client-upgrade-a.wbx2.com/client-upgrade/api/v1/webexteamsdesktop/upgrade/@me?channel=gold&model=centos"
     strategy :json do |json|
-      json.dig("manifest", "version")
+      version = json.dig("manifest", "version")
+      build = json.dig("manifest", "manualInstallPackageLocation")&.[](%r{/WebexDesktop-CentOS-Gold/(\d+)/}i, 1)
+      next if version.blank? || build.blank?
+
+      "#{version},#{build}"
     end
   end
 
-  auto_updates true
   depends_on formula: "cpio"
   depends_on formula: "libxcrypt-compat"
   depends_on formula: "rpm2cpio"

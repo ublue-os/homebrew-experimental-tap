@@ -16,7 +16,6 @@ cask "proton-pass-linux" do
     end
   end
 
-  auto_updates true
   depends_on arch: :x86_64
   depends_on formula: "cpio"
   depends_on formula: "rpm2cpio"

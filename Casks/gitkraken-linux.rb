@@ -14,8 +14,6 @@ cask "gitkraken-linux" do
     end
   end
 
-  auto_updates true
-
   binary "gitkraken/gitkraken"
   artifact "gitkraken.desktop",
            target: "#{Dir.home}/.local/share/applications/gitkraken.desktop"
