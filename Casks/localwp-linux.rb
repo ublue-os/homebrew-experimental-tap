@@ -24,7 +24,6 @@ cask "localwp-linux" do
     end
   end
 
-  auto_updates true
   # Upstream publishes an amd64 deb only; the control file declares Architecture: amd64.
   depends_on arch: :x86_64
   depends_on formula: "dpkg"
