@@ -1,8 +1,8 @@
 cask "proton-pass-linux" do
   os linux: "linux"
 
-  version "1.45.0"
-  sha256 "52f2212c7019f1c0be8f02095a209b1c52fab52c110c695681f3bfffc968a762"
+  version "1.46.0"
+  sha256 "7007f20daf4ffa53772e365ef8b69894a00094c8141eb10d517f5451a934cb33"
 
   url "https://proton.me/download/pass/linux/proton-pass-#{version}-1.x86_64.rpm"
   name "Proton Pass"
