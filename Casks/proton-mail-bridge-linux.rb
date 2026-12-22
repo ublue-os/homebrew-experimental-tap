@@ -1,6 +1,6 @@
 cask "proton-mail-bridge-linux" do
-  version "3.27.2"
-  sha256 "cf08332dcc4a332c3592476855e2007e6daadbcdac11fab6af83470a3255a8dc"
+  version "3.27.3"
+  sha256 "ebdb6a5a7fbe0671e474f9be313c973efef13087fab8441ad89021fa90d8e789"
 
   url "https://github.com/ProtonMail/proton-bridge/releases/download/v#{version}/protonmail-bridge_#{version}-1_amd64.deb"
   name "Proton Mail Bridge"
