@@ -5,7 +5,7 @@ cask "emacs-app-linux" do
   sha256 arm64_linux:  "d2471179e3a7691148a585c04c573a9dc95ee26b448624f4a8131d73c2234698",
          x86_64_linux: "2d3d1c145fe8f0edf51f1275c5109eee116f98e2899498ca710ab96858fa0a70"
 
-  url "https://github.com/daegalus/linux-app-builds/releases/download/emacs-pgtk-#{version}/emacs-pgtk-#{version.split("-").first}-fedora-latest-#{arch}.tar.gz"
+  url "https://github.com/daegalus/linux-app-builds/releases/download/emacs-pgtk-#{version}/emacs-pgtk-#{version.sub(/-.*/, "")}-fedora-latest-#{arch}.tar.gz"
   name "Emacs PGTK"
   desc "Text editor with PGTK support (Native Wayland and X11)"
   homepage "https://github.com/daegalus/linux-app-builds"
@@ -15,12 +15,12 @@ cask "emacs-app-linux" do
     regex(/^emacs-pgtk[._-]v?(\d+(?:\.\d+)+-\d+)$/i)
   end
 
-  depends_on linux: :any
   depends_on formula: "libgccjit"
   depends_on formula: "tree-sitter@0.25"
+  depends_on linux: :any
 
   binary "emacs/run-emacs.sh", target: "emacs"
-  binary "emacs/bin/emacs-#{version.split("-").first}", target: "emacs-#{version.split("-").first}"
+  binary "emacs/run-emacs.sh", target: "emacs-#{version.sub(/-.*/, "")}"
   binary "emacs/bin/emacsclient"
   binary "emacs/bin/ctags"
   binary "emacs/bin/ebrowse"
@@ -58,23 +58,32 @@ cask "emacs-app-linux" do
         break
       done
 
+      sed_in_place() {
+        file=$1
+        shift
+        sed "$@" "$file" > "$file.tmp"
+        mv "$file.tmp" "$file"
+      }
+
       wm_class="emacs-$(printf '%s' "$emacs_version" | tr . -)"
       for name in emacs emacsclient emacs-mail emacsclient-mail; do
         desktop="$payload/share/applications/$name.desktop"
         [ -f "$desktop" ] || continue
-        sed -i \
+        sed_in_place "$desktop" \
           -e 's#Exec=emacs#Exec={{HOMEBREW_PREFIX}}/bin/emacs#g' \
           -e 's#Exec=/usr/local/bin/emacs#Exec={{HOMEBREW_PREFIX}}/bin/emacs#g' \
           -e 's#Exec=/usr/local/bin/emacsclient#Exec={{HOMEBREW_PREFIX}}/bin/emacsclient#g' \
-          -e 's#Exec=emacsclient#Exec={{HOMEBREW_PREFIX}}/bin/emacsclient#g' "$desktop"
+          -e 's#Exec=emacsclient#Exec={{HOMEBREW_PREFIX}}/bin/emacsclient#g' \
+          -e 's#exec /usr/local/bin/emacsclient#exec {{HOMEBREW_PREFIX}}/bin/emacsclient#g' \
+          -e 's#exec emacsclient#exec {{HOMEBREW_PREFIX}}/bin/emacsclient#g'
         if [ "$name" != emacs ]; then
-          sed -i '/^StartupWMClass=.*/Id' "$desktop"
+          sed_in_place "$desktop" '/^StartupWMClass=.*/Id'
         elif grep -qi '^StartupWMClass=' "$desktop"; then
-          sed -i "s/^StartupWMClass=.*/StartupWMClass=$wm_class/I" "$desktop"
+          sed_in_place "$desktop" "s/^StartupWMClass=.*/StartupWMClass=$wm_class/I"
         elif grep -qi '^StartupNotify=' "$desktop"; then
-          sed -i "0,/^StartupNotify=.*$/Is//&\nStartupWMClass=$wm_class/" "$desktop"
+          sed_in_place "$desktop" "0,/^StartupNotify=.*$/Is//&\nStartupWMClass=$wm_class/"
         elif grep -qi '^Categories=' "$desktop"; then
-          sed -i "0,/^Categories=.*$/Is//StartupWMClass=$wm_class\n&/" "$desktop"
+          sed_in_place "$desktop" "0,/^Categories=.*$/Is//StartupWMClass=$wm_class\n&/"
         else
           printf '\nStartupWMClass=%s\n' "$wm_class" >> "$desktop"
         fi
@@ -85,6 +94,11 @@ cask "emacs-app-linux" do
     remove "emacs", recursive: true
     move "emacs-pgtk-*-fedora-latest-*", "emacs", source_glob: true
     set_permissions "emacs/run-emacs.sh", "+x"
+
+    inreplace "emacs/run-emacs.sh",
+              'SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"',
+              'SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"',
+              audit_result: false
 
     inreplace(
       "emacs/run-emacs.sh",
@@ -102,6 +116,33 @@ cask "emacs-app-linux" do
         if [ -d "{{HOMEBREW_PREFIX}}/opt/tree-sitter@0.25/lib" ]; then
           export LD_LIBRARY_PATH="{{HOMEBREW_PREFIX}}/opt/tree-sitter@0.25/lib:$LD_LIBRARY_PATH"
         fi
+        # Add GCC and system CRT paths for libgccjit native compilation
+        append_library_path() {
+          case ":${LIBRARY_PATH:-}:" in
+            *":$1:"*) ;;
+            *) export LIBRARY_PATH="${LIBRARY_PATH:+$LIBRARY_PATH:}$1" ;;
+          esac
+        }
+        arch="$(uname -m)"
+        gcc_dir=""
+        for dir in "{{HOMEBREW_PREFIX}}/opt/gcc/lib/gcc/current/gcc"/${arch}-*/*; do
+          [ -f "$dir/crtbeginS.o" ] && gcc_dir="$dir"
+        done
+        if [ -n "$gcc_dir" ]; then
+          append_library_path "$gcc_dir"
+          [ -d "{{HOMEBREW_PREFIX}}/opt/gcc/lib/gcc/current" ] && append_library_path "{{HOMEBREW_PREFIX}}/opt/gcc/lib/gcc/current"
+        else
+          for dir in /usr/lib/gcc/${arch}-*/* /usr/lib64/gcc/${arch}-*/*; do
+            [ -f "$dir/crtbeginS.o" ] && gcc_dir="$dir"
+          done
+          [ -n "$gcc_dir" ] && append_library_path "$gcc_dir"
+        fi
+        for dir in /usr/lib64 "/usr/lib/${arch}-linux-gnu" /usr/lib "{{HOMEBREW_PREFIX}}/opt/glibc/lib"; do
+          if [ -f "$dir/crti.o" ]; then
+            append_library_path "$dir"
+            break
+          fi
+        done
       PATHS
       audit_result: false,
     )
@@ -116,12 +157,14 @@ cask "emacs-app-linux" do
                   export EMACSDATA="{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/share/emacs/$emacs_version/etc"
                   export EMACSPATH="{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/libexec/emacs/$emacs_version/$target_triplet"
                   export EMACSDOC="{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/share/emacs/$emacs_version/etc"
-                  export EMACSLOADPATH="{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/share/emacs/$emacs_version/lisp:"
+                  export EMACSLOADPATH="{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/share/emacs/$emacs_version/lisp:{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/share/emacs/$emacs_version/site-lisp:{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/share/emacs/site-lisp"
+                  export EMACSNATIVELOADPATH="{{HOMEBREW_PREFIX}}/opt/emacs-app-linux/lib/emacs/$emacs_version/native-lisp"
                 else
                   export EMACSDATA="$SCRIPT_DIR/share/emacs/$emacs_version/etc"
                   export EMACSPATH="$SCRIPT_DIR/bin"
                   export EMACSDOC="$SCRIPT_DIR/share/emacs/$emacs_version/etc"
-                  export EMACSLOADPATH="$SCRIPT_DIR/share/emacs/$emacs_version/lisp:"
+                  export EMACSLOADPATH="$SCRIPT_DIR/share/emacs/$emacs_version/lisp:$SCRIPT_DIR/share/emacs/$emacs_version/site-lisp:$SCRIPT_DIR/share/emacs/site-lisp"
+                  export EMACSNATIVELOADPATH="$SCRIPT_DIR/lib/emacs/$emacs_version/native-lisp"
                 fi
               ENVVARS
   end
@@ -131,9 +174,8 @@ cask "emacs-app-linux" do
     mkdir_p ".local/share/icons/hicolor", base: :home
     mkdir_p ".local/share/glib-2.0/schemas", base: :home
 
-    if_path_exists "opt/emacs-app-linux/share/glib-2.0/schemas/gschemas.compiled", base: :homebrew_prefix do
-      copy "opt/emacs-app-linux/share/glib-2.0/schemas/gschemas.compiled",
-           ".local/share/glib-2.0/schemas/gschemas.compiled", source_base: :homebrew_prefix, target_base: :home
+    if_path_exists "opt/emacs-app-linux/share/glib-2.0/schemas/org.gnu.emacs.defaults.gschema.xml",
+                   base: :homebrew_prefix do
       copy "opt/emacs-app-linux/share/glib-2.0/schemas/org.gnu.emacs.defaults.gschema.xml",
            ".local/share/glib-2.0/schemas/org.gnu.emacs.defaults.gschema.xml",
            source_base: :homebrew_prefix, target_base: :home
@@ -193,6 +235,11 @@ cask "emacs-app-linux" do
                                      must_succeed: false,
                                      writable_paths: [".local/share/applications"], writable_base: :home
     end
+    if_path_exists "glib-compile-schemas", base: :search_path do
+      run "glib-compile-schemas", args: ["{{staged_path}}/emacs-user-data/share/glib-2.0/schemas"],
+                                  must_succeed: false,
+                                  writable_paths: [".local/share/glib-2.0/schemas"], writable_base: :home
+    end
   end
 
   uninstall_postflight_steps do
@@ -207,7 +254,6 @@ cask "emacs-app-linux" do
       ".local/share/icons/hicolor/48x48/apps/emacs.png",
       ".local/share/icons/hicolor/128x128/apps/emacs.png",
       ".local/share/icons/hicolor/scalable/apps/emacs.svg",
-      ".local/share/glib-2.0/schemas/gschemas.compiled",
       ".local/share/glib-2.0/schemas/org.gnu.emacs.defaults.gschema.xml",
     ], base: :home
 
@@ -222,6 +268,11 @@ cask "emacs-app-linux" do
       run "update-desktop-database", args: ["{{staged_path}}/emacs-user-data/share/applications"],
                                      must_succeed: false,
                                      writable_paths: [".local/share/applications"], writable_base: :home
+    end
+    if_path_exists "glib-compile-schemas", base: :search_path do
+      run "glib-compile-schemas", args: ["{{staged_path}}/emacs-user-data/share/glib-2.0/schemas"],
+                                  must_succeed: false,
+                                  writable_paths: [".local/share/glib-2.0/schemas"], writable_base: :home
     end
   end
 end
